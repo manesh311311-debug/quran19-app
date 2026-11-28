@@ -1,0 +1,39 @@
+   name: Build APK
+   on:
+     workflow_dispatch:
+   jobs:
+     apk:
+       runs-on: ubuntu-latest
+       steps:
+         - uses: actions/checkout@v4
+         - uses: actions/setup-java@v4
+           with:
+             distribution: temurin
+             java-version: "21"
+         - uses: subosito/flutter-action@v2
+           with:
+             channel: stable
+             cache: true
+         - name: Disable lint
+           run: |
+             mkdir -p ~/.gradle/init.d
+             echo "allprojects { tasks.configureEach { if (it.name.startsWith('lint') || it.name.contains('LintVital')) { it.enabled = false } } }" > ~/.gradle/init.d/nolint.gradle
+         - name: Create Android project
+           run: flutter create --platforms=android --org ir.quran19 --project-name quran19 flutterapp
+         - name: Copy app files
+           run: |
+             mkdir -p flutterapp/assets/www
+             cp index.html cards.html flutterapp/assets/www/
+             cp icon.png flutterapp/assets/icon.png
+             cp main_app.dart flutterapp/lib/main.dart
+             cp pubspec_app.yaml flutterapp/pubspec.yaml
+         - name: Build
+           working-directory: flutterapp
+           run: |
+             flutter pub get
+             dart run flutter_launcher_icons
+             flutter build apk --release --no-tree-shake-icons
+         - uses: actions/upload-artifact@v4
+           with:
+             name: quran19-apk
+             path: flutterapp/build/app/outputs/flutter-apk/app-release.apk
