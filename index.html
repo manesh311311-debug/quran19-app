@@ -22,22 +22,19 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:V,Tahoma,sa
 .wv{position:absolute;left:0;width:200%;height:150px;animation:wv 18s linear infinite}
 @keyframes wv{to{transform:translateX(50%)}}@keyframes rot{to{transform:rotate(340deg)}}
 #st{position:fixed;inset:0;z-index:0;pointer-events:none}
-#bar{position:fixed;z-index:6;top:0;left:0;right:0;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 7px;direction:ltr;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;align-items:center;max-width:560px;margin:0 auto;background:linear-gradient(180deg,#05020ff5 0%,#05020fbb 76%,#05020f00 100%)}
-#bar .s{display:contents}#bar .s:last-child{display:contents}
-.rb{width:min(100%,44px);height:42px;justify-self:center;border-radius:50%;border:1px solid #f5c45166;background:linear-gradient(145deg,#21164a,#100a29);color:var(--gold);font-size:18px;display:grid;place-items:center;font-family:inherit;box-shadow:0 3px 12px #0008,0 0 10px #7a5fd033}
-.rb.c{border-color:#5fe3f0aa;color:var(--cy)}.rb.g{width:min(100%,44px);height:42px;background:#39354d;border:1px solid #ffffff33;color:#fff}
-.pill{position:fixed;z-index:6;top:calc(65px + env(safe-area-inset-top,0px));left:12px;transform:none;background:linear-gradient(145deg,#21164aee,#100a29ee);border:1px solid #f5c45188;color:#ffe9b0;border-radius:18px;padding:7px 12px;font:700 11px V;box-shadow:0 4px 14px #0008}
-#bAbout{left:auto;right:12px;max-width:48%;white-space:nowrap}#bCards{max-width:38%;white-space:nowrap}
-@media(max-width:390px){#bar{gap:4px;padding-left:7px;padding-right:7px}.rb{height:38px;font-size:16px}.rb.g{height:38px}.pill{top:calc(59px + env(safe-area-inset-top,0px));padding:6px 9px;font-size:10px}#top{padding-top:calc(150px + env(safe-area-inset-top,0px))}}
-
-#top{position:relative;z-index:1;text-align:center;padding:calc(158px + env(safe-area-inset-top,0px)) 16px 0}
+#bar{position:fixed;z-index:6;top:0;left:0;right:0;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 6px;direction:ltr;display:flex;align-items:center;background:linear-gradient(#05020fee,#05020f00)}
+#bar .s{flex:1;display:flex;gap:8px}#bar .s:last-child{justify-content:flex-end}
+.rb{width:44px;height:44px;border-radius:50%;border:1px solid #f5c45155;background:#1c1240;color:var(--gold);font-size:19px;display:grid;place-items:center;font-family:inherit;box-shadow:0 0 12px #7a5fd044}
+.rb.c{border-color:#5fe3f0aa;color:var(--cy)}.rb.g{width:54px;height:54px;background:#8885;border:0;color:#fff}
+.pill{position:fixed;z-index:6;top:calc(70px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:#1c1240cc;border:1px solid #f5c45155;color:#ffe9b0;border-radius:18px;padding:6px 16px;font:700 12px V}
+#top{position:relative;z-index:1;text-align:center;padding:calc(130px + env(safe-area-inset-top,0px)) 16px 0}
 h1{margin:0;font-size:32px;background:linear-gradient(90deg,#ff9bd2,#c6a6ff,#7be0ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px #f5c45155)}
 .en{letter-spacing:3px;font-size:11px;color:var(--mut);margin-top:2px;direction:ltr}
 .ring{width:150px;height:150px;margin:14px auto 0;position:relative}
 .ring svg{transform:rotate(-90deg)}.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;line-height:1.6}
 #path{position:relative;z-index:1;margin-top:10px}
 #path svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.row{position:relative}.row.M{height:196px}.row.S{height:108px}
+.row{position:relative}.row.M{height:196px}.row.S{height:84px}
 .orb{position:absolute;top:50%;border-radius:50%;border:0;color:#fff;font:700 22px V;display:grid;place-items:center;padding:0;
 background:radial-gradient(circle at 30% 24%,#fffd 0 7%,#fff3 14%,transparent 34%),radial-gradient(circle at 70% 82%,#ffffff55,transparent 32%),radial-gradient(circle at 50% 50%,var(--c2),var(--c1) 78%,#ffffff66 100%);
 box-shadow:0 0 30px var(--c1),inset 0 -8px 16px #0005,inset 0 0 0 2px #ffffff40;animation:fl 5s ease-in-out infinite}
@@ -49,10 +46,6 @@ box-shadow:0 0 30px var(--c1),inset 0 -8px 16px #0005,inset 0 0 0 2px #ffffff40;
 .card{position:absolute;top:50%;transform:translateY(-50%);background:var(--card);border:1px solid #ffffff22;border-radius:16px;padding:10px 13px;text-align:right;color:var(--ink);font:inherit;backdrop-filter:blur(6px);transition:.4s}
 .row.M .card{width:53%}.row.S .card{width:62%;padding:7px 11px;border-radius:12px}
 .card small{display:block;color:var(--cy);font-size:11px}.card h3{margin:1px 0 2px;font-size:15.5px;color:var(--gold)}.row.S .card h3{font-size:13px;color:#ffe9b0}.card p{margin:0;font-size:11.5px;color:var(--mut);line-height:1.65}
-.section-voice{position:absolute;z-index:2;bottom:9px;min-width:108px;max-width:48%;border:1px solid #63dce8a8;border-radius:999px;padding:6px 10px;background:linear-gradient(135deg,#12344aee,#17103aee);color:#9ceefa;font:700 11px V,Tahoma;box-shadow:0 3px 12px #0008;white-space:nowrap}
-.section-voice:active{transform:scale(.97)}.section-voice.is-speaking{background:linear-gradient(135deg,#17634f,#163c54);border-color:#9bffb0;color:#d7ffe5}
-.card{padding-bottom:32px}
-
 .row.on .card{border-color:var(--gold);box-shadow:0 0 22px #f5c45144}
 #gobar{position:fixed;z-index:5;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:10px}#gobar #go{flex:1;border:0;border-radius:22px;padding:8px 10px;font:700 12.5px V;color:#2a1700;background:linear-gradient(#ffdf85,var(--gold2));box-shadow:0 4px 14px #f5c45155;cursor:pointer}#gobar #gnext{flex:1;border:0;border-radius:22px;padding:8px 10px;font:700 12.5px V;color:#fff;background:linear-gradient(135deg,#7a5fd0,#1a5fd0);box-shadow:0 4px 14px #7a5fd055;cursor:pointer;border:1px solid #f5c45166}
 #ov{position:fixed;inset:0;z-index:9;background:#000a;display:none}#ov.on{display:block}
@@ -112,7 +105,7 @@ box-shadow:0 0 30px var(--c1),inset 0 -8px 16px #0005,inset 0 0 0 2px #ffffff40;
 .scard .verse{background:#1c1240;border:1px solid #7a5fd055;border-radius:10px;padding:7px 10px;font-size:13.5px;color:#e8e0ff}.scard .verse b{color:#ffe08a}.scard .verse{line-height:2.15}#starSvg text{font-family:V,Tahoma;paint-order:stroke}
 
 
-#authorTop{position:fixed;z-index:5;top:calc(108px + env(safe-area-inset-top,0px));left:10px;right:auto;display:flex;justify-content:flex-start;pointer-events:none}
+#authorTop{position:fixed;z-index:9999;top:calc(2px + env(safe-area-inset-top,0px));left:0;right:0;display:flex;justify-content:center;pointer-events:none}
 xxborder:1px solid #f5c45188;background:#1c1240ee;color:#ffe9b0;border-radius:20px;padding:5px 14px;font:700 11.5px V;cursor:pointer;box-shadow:0 0 12px #f5c45144}
 #gobar{gap:6px}
 #gobar #bshare{flex:0.6;min-width:64px;border:0;border-radius:22px;padding:8px 6px;font:700 12px V;color:#fff;background:linear-gradient(135deg,#1a5fd0,#38c8ff);cursor:pointer;border:1px solid #7be0ff66}
@@ -293,28 +286,8 @@ var rw=document.getElementById("rows");
 F.forEach(function(f,i){if(f.m){CH.forEach(function(x){if(f.g.t===x[0]&&CHcur!==x[1]){CHcur=x[1];var h=document.createElement("div");h.className="chp";h.innerHTML="<span>"+x[1]+"</span><em>"+fa(CHn[x[1]]||0)+" گام</em>";rw.appendChild(h)}})}var r=document.createElement("div"),g=f.g,c=g.c,o,k,d,t;
 if(f.m){var L=f.mi%2?28:72;o='left:'+L+'%';k=g.k;t=g.t;d=g.d;r.className="row M"}else{var L=f.j%2?24:18;o='left:'+L+'%';k="";t=f.s.t;d=f.s.d;r.className="row S"}
 var side=f.m?(L>50?"left:3%":"right:3%"):"right:3%";
-r.innerHTML='<button class="orb" style="'+o+';--c1:'+c[0]+';--c2:'+c[1]+'" data-i="'+i+'">'+(f.m?(g.nn?fa(g.nn):"✦"):fa(f.j+1))+'<i>✓</i></button><button class="card" style="'+side+'" data-i="'+i+'">'+(k?'<small>'+k+'</small>':'')+'<h3>'+t+'</h3><p>'+d+'</p></button><button type="button" class="section-voice" style="'+side+'" data-voice="'+i+'" aria-label="پخش توضیح صوتی '+t+'">▶ توضیح صوتی</button>';rw.appendChild(r)});
+r.innerHTML='<button class="orb" style="'+o+';--c1:'+c[0]+';--c2:'+c[1]+'" data-i="'+i+'">'+(f.m?(g.nn?fa(g.nn):"✦"):fa(f.j+1))+'<i>✓</i></button><button class="card" style="'+side+'" data-i="'+i+'">'+(k?'<small>'+k+'</small>':'')+'<h3>'+t+'</h3><p>'+d+'</p></button>';rw.appendChild(r)});
 var cols=G.map(function(g){return g.c[0]});
-/* راهنمای صوتی هر بخش؛ صدای فارسی با لحن آرام و زیرتر (کیفیت/جنس صدا تابع موتور گفتار دستگاه است). */
-(function(){
- var activeVoice=null;
- function plain(html){var box=document.createElement('div');box.innerHTML=html||'';box.querySelectorAll('button,script,style,svg').forEach(function(x){x.remove()});return (box.textContent||'').replace(/\s+/g,' ').trim()}
- function narration(idx){var f=F[idx],g=f.g,heading=f.m?g.t:f.s.t,desc=f.m?g.d:f.s.d,body='';
-  if(f.m){body=plain(g.b||'');}else if(f.s.b){body=plain(f.s.b);}else if(f.s.doc&&DOC[f.s.doc]){body=plain(DOC[f.s.doc]);}
-  var out='بخش '+heading+'. '+(desc||'')+'. '+body;
-  return out.slice(0,1150);
- }
- function stop(){try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll('.section-voice.is-speaking').forEach(function(b){b.classList.remove('is-speaking');b.textContent='▶ توضیح صوتی'});activeVoice=null}
- function speak(text,button){stop();if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){button.textContent='صوت پشتیبانی نمی‌شود';return}
-  var chunks=text.match(/[^.!؟؛]+[.!؟؛]?/g)||[text],q=chunks.map(function(x){return x.trim()}).filter(Boolean),g=0;activeVoice=button;button.classList.add('is-speaking');button.textContent='■ توقف گفتار';
-  function next(){if(activeVoice!==button)return;var part=q.shift();if(!part){stop();return}var u=new SpeechSynthesisUtterance(part);u.lang='fa-IR';u.rate=.86;u.pitch=1.28;u.volume=1;
-   try{var voices=speechSynthesis.getVoices()||[];var faVoice=voices.find(function(v){return /^fa(-|_)/i.test(v.lang||'')&&/(child|boy|young|male|persian)/i.test(v.name||'')})||voices.find(function(v){return /^fa(-|_)/i.test(v.lang||'')});if(faVoice)u.voice=faVoice}catch(e){}
-   u.onend=next;u.onerror=next;speechSynthesis.speak(u)}
-  next();
- }
- document.getElementById('rows').addEventListener('click',function(e){var b=e.target.closest('[data-voice]');if(!b)return;e.preventDefault();e.stopPropagation();if(activeVoice===b){stop();return}speak(narration(+b.dataset.voice),b)});
- window.Q19SECTIONVOICE={stop:stop,play:function(i){var b=document.querySelector('[data-voice="'+i+'"]');if(b)speak(narration(i),b)}};
-})();
 function ring(){var h="",n=19,a=352/n-7;G.forEach(function(g,i){if(!g.nn)return;var on=V.indexOf(M[i])>-1;h+='<circle cx="75" cy="75" r="56" fill="none" stroke="'+(on?cols[i]:"#ffffff22")+'" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+a+' 400" transform="rotate('+((g.nn-1)*360/n)+' 75 75)"'+(on?' style="filter:drop-shadow(0 0 5px '+cols[i]+')"':'')+'/>'});
 document.getElementById("rsv").innerHTML=h;var c=M.filter(function(m,i){return G[i].nn&&V.indexOf(m)>-1}).length;document.getElementById("rt").innerHTML=fa(c)+" از "+fa(n)+"<br>گام";
 document.querySelectorAll(".orb").forEach(function(o){o.classList.toggle("v",V.indexOf(+o.dataset.i)>-1)})}
@@ -634,7 +607,7 @@ S.toast=function(m){var d=document.getElementById('q19toast');if(!d){d=document.
 <!-- ===== /Q19 SHARED ===== -->
 <!-- ===== Q19 JOURNEY ===== -->
 <style id="q19j-css">
-#q19jo{position:fixed;z-index:5;left:50%;right:auto;transform:translateX(-50%);top:calc(108px + env(safe-area-inset-top,0px));border:0;border-radius:22px;padding:7px 14px;font:700 12px V,Tahoma;color:#2a1700;background:linear-gradient(#ffe38e,#e5a625);box-shadow:0 4px 16px #f5c45177;white-space:nowrap}
+#q19jo{position:fixed;z-index:7;right:14px;top:calc(72px + env(safe-area-inset-top,0px));border:0;border-radius:22px;padding:9px 16px;font:700 13px V,Tahoma;color:#2a1700;background:linear-gradient(#ffe38e,#e5a625);box-shadow:0 4px 16px #f5c45177}
 #q19j{position:fixed;inset:0;z-index:10000;display:none;flex-direction:column;background:radial-gradient(ellipse at 50% 12%,#2a1760,#05020f 72%);color:#f3ecff;font-family:V,Tahoma,sans-serif;direction:rtl}
 #q19j.on{display:flex}
 #q19j .hd{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 4px}
@@ -1049,14 +1022,9 @@ function arab(b){var el=document.getElementById("mxar");if(!el)return;var m=b.ma
 /* ---- صوت: تکه‌تکه (زیر ۱۸۰ کاراکتر) با صف و زنجیرهٔ onend ---- */
 var Q=[],playing=false,gen=0;
 function chunks(s){var out=[],parts=s.split(/(?<=[.،؛:!؟])\s+/),b="";parts.forEach(function(p){while(p.length>170){var k=p.lastIndexOf(" ",170);if(k<40)k=170;if(b){out.push(b);b=""}out.push(p.slice(0,k));p=p.slice(k).trim()}if((b+" "+p).trim().length<=170)b=(b+" "+p).trim();else{if(b)out.push(b);b=p}});if(b)out.push(b);return out}
-function next(g){if(g!==gen)return;var c=Q.shift();if(!c){playing=false;return}try{var u=new SpeechSynthesisUtterance(c);u.lang="fa-IR";u.rate=.86;u.pitch=1.28;u.volume=1;u.onend=function(){next(g)};u.onerror=function(){next(g)};speechSynthesis.speak(u)}catch(e){playing=false}}
-function speak(s){
- stop(); if(!s||!String(s).trim())return;
- if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){playing=false;return;}
- Q=chunks(String(s));playing=true;var g=gen;next(g)
-}
-function stop(){gen++;Q=[];playing=false;try{speechSynthesis.cancel()}catch(e){}}
-
+function next(g){if(g!==gen)return;var c=Q.shift();if(!c){playing=false;return}try{var u=new SpeechSynthesisUtterance(c);u.lang="fa-IR";u.rate=.92;u.onend=function(){next(g)};u.onerror=function(){next(g)};speechSynthesis.speak(u)}catch(e){playing=false}}
+function speak(s){stop();if(!s||!String(s).trim())return;if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){playing=false;return}Q=chunks(String(s));playing=Q.length>0;var g=gen;if(playing){try{speechSynthesis.resume()}catch(e){}next(g)}}
+function stop(){gen++;Q=[];playing=false;try{if(window.speechSynthesis){speechSynthesis.cancel()}}catch(e){}}
 /* ---- جدول متن ---- */
 function table(q){var t="<table>";for(var r=0;r<3;r++){t+="<tr>";for(var c=0;c<3;c++){var i=r*3+c,b=q.b[i];t+="<td"+(i==4?" class=mxm":"")+"><small>"+fa(b.replace("-","–"))+"</small><b>"+fa(val(b))+"</b></td>"}t+="</tr>"}return t+"</table>"}
 function buildText(){var h="";D.forEach(function(q,i){h+="<div class=mxcard><b>"+nm(q)+" — "+q.t+"</b>"+table(q)+"<div class=mxex id=e"+i+"></div><div class=mxrow><button type=button data-i="+i+" data-a=t>توضیح تایپی</button><button type=button data-i="+i+" data-a=v>▶ با صدا</button><button type=button data-a=s>■ توقف</button></div></div>"});document.getElementById("q19mxt").innerHTML=h}
@@ -1218,8 +1186,7 @@ var reg=[],op=HTMLMediaElement.prototype.play;
 HTMLMediaElement.prototype.play=function(){try{if(this instanceof HTMLAudioElement&&!this.loop&&reg.indexOf(this)<0)reg.push(this)}catch(e){}return op.apply(this,arguments)};
 window.Q19STOPV=function(){reg.forEach(function(a){try{a.pause()}catch(e){}});reg=[];try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}};
 var KEEP=/^(q19wb|q19sk|q19dlpp|q19c1pp|q19ckp|q19hmt|q19mnx|q19aubtn|q19aux|q19dlv|q19aut)$/;
-/* دکمه‌های راهنمای گفتاری باید به شنیدن اجازه دهند؛ توقف در کنترل خودشان انجام می‌شود. */
-document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('button,.pill,.ib');if(!b)return;if(KEEP.test(b.id||'')||b.matches('.section-voice')||b.closest('#q19asheet'))return;window.Q19STOPV()},true);
+document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('button,.pill,.ib');if(!b)return;if(KEEP.test(b.id||'')||b.closest('#q19asheet'))return;window.Q19STOPV()},true);
 /* تقدیم‌نامه */
 var DED='<div class="q19ded">تقدیم به روح پدر و مادر عزیزم 🤲</div>';
 function ded(){try{var tg=document.querySelector('.tg');if(tg&&!(tg.nextElementSibling&&tg.nextElementSibling.classList.contains('q19ded')))tg.insertAdjacentHTML('afterend',DED)}catch(e){}}
